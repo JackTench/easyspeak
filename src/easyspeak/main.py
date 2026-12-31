@@ -10,7 +10,7 @@ VOICES = ["af_heart", "af_bella", "bf_emma", "bm_george", "bm_fable"]
 def main():
     while True:
         text = questionary.text("Text to speak (blank to quit):").ask()
-        if not text or text.strip():
+        if not text or not text.strip():
             break
 
         voice = questionary.select("Voice:", choices=VOICES).ask()
