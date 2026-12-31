@@ -13,9 +13,13 @@ from pathlib import Path
 
 def self_test() -> None:
     import soundfile as sf
+    from loguru import logger
 
     from easyspeak.main import VOICES
     from easyspeak.tts import get_pipeline, text_to_mp3
+
+    # Kokoro mutes its own warnings, which say why espeak-ng didn't load.
+    logger.enable("kokoro")
 
     # One voice per language code. The made-up word is missing from the
     # dictionary, so it exercises the bundled espeak-ng fallback too.
