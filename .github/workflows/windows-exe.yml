@@ -1,0 +1,36 @@
+name: Windows exe
+
+on:
+  pull_request:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    # PyInstaller can't cross-compile, so this has to run on Windows.
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7.0.1
+
+      - uses: astral-sh/setup-uv@v10.4.2
+
+      - name: Install dependencies
+        run: uv sync --locked --group build
+
+      - name: Build exe
+        run: uv run --no-sync pyinstaller --noconfirm packaging/easyspeak.spec
+
+      - name: Test exe
+        run: dist/easyspeak.exe --self-test
+
+      - uses: actions/upload-artifact@v7.0.2
+        with:
+          name: easyspeak-windows
+          path: dist/easyspeak.exe
+          if-no-files-found: error
+          compression-level: 0 # The exe is already compressed.
