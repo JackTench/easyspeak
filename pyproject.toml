@@ -7,7 +7,9 @@ authors = [
     { name = "Jack Tench", email = "79285604+JackTench@users.noreply.github.com" }
 ]
 requires-python = ">=3.10,<3.13"
-dependencies = []
+dependencies = [
+    "kokoro>=0.9.4",
+]
 
 [project.scripts]
 easyspeak = "easyspeak:main"
