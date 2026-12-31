@@ -605,6 +605,9 @@ version = "0.1.0"
 source = { editable = "." }
 dependencies = [
     { name = "kokoro" },
+    { name = "numpy", version = "2.2.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
+    { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version == '3.11.*'" },
+    { name = "numpy", version = "2.6.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
     { name = "soundfile" },
     { name = "torch" },
 ]
@@ -612,6 +615,7 @@ dependencies = [
 [package.metadata]
 requires-dist = [
     { name = "kokoro", specifier = ">=0.9.4" },
+    { name = "numpy", specifier = ">=2.2.6" },
     { name = "soundfile", specifier = ">=0.14.0" },
     { name = "torch", specifier = "<2.16" },
 ]
