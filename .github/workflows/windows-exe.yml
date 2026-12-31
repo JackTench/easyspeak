@@ -2,12 +2,12 @@ name: Windows exe
 
 on:
   pull_request:
-  push:
-    tags: ["v*"]
+  release:
+    types: [created]
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write # Needed to attach the exe to a release.
 
 jobs:
   build:
@@ -15,6 +15,8 @@ jobs:
     runs-on: windows-latest
     timeout-minutes: 45
     steps:
+      # On a release event this checks out the release's tag, so the exe is
+      # built from exactly the code the release points at.
       - uses: actions/checkout@v7.0.1
 
       - uses: astral-sh/setup-uv@v10.4.2
@@ -28,7 +30,14 @@ jobs:
       - name: Test exe
         run: dist/easyspeak.exe --self-test
 
+      # Releases get the exe as a downloadable asset; other runs keep the
+      # upload-artifact behavior.
+      - name: Attach exe to the release
+        if: github.event_name == 'release'
+        run: gh release upload "${{ github.event.release.tag_name }}" dist/easyspeak.exe --clobber
+
       - uses: actions/upload-artifact@v7.0.2
+        if: github.event_name != 'release'
         with:
           name: easyspeak-windows
           path: dist/easyspeak.exe
