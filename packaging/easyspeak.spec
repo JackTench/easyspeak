@@ -12,6 +12,7 @@ for package in (
     "csvw",
     "en_core_web_sm",
     "espeakng_loader",
+    "kernels",
     "kokoro",
     "language_tags",
     "misaki",
