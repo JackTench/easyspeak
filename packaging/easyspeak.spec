@@ -1,5 +1,7 @@
 # PyInstaller spec: bundles the app and all its dependencies into one file.
 # Build with: uv run --group build pyinstaller packaging/easyspeak.spec
+from pathlib import Path
+
 from PyInstaller.utils.hooks import collect_all, copy_metadata
 
 datas, binaries, hiddenimports = [], [], []
@@ -31,7 +33,7 @@ for package in ("en_core_web_sm", "spacy", "spacy-legacy", "spacy-loggers", "thi
 
 a = Analysis(
     ["entry.py"],
-    pathex=["../src"],
+    pathex=[str(Path(SPECPATH).parent / "src")],
     datas=datas,
     binaries=binaries,
     hiddenimports=hiddenimports,
