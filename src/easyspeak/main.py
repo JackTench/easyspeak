@@ -1,20 +1,16 @@
 from pathlib import Path
 
 import questionary
+from prompt_toolkit.shortcuts import clear
 
 from easyspeak.tts import text_to_mp3
 
 VOICES = ["af_heart", "af_bella", "bf_emma", "bm_george", "bm_fable"]
 
 
-def clear_screen() -> None:
-    # ANSI escape: clear entire screen, move cursor to home position.
-    print("\033[2J\033[H", end="", flush=True)
-
-
 def main():
     while True:
-        clear_screen()
+        clear()
         text = questionary.text("Text to speak (blank to quit):").ask()
         if not text or not text.strip():
             break
