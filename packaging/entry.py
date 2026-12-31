@@ -15,7 +15,7 @@ def self_test() -> None:
     import soundfile as sf
 
     from easyspeak.main import VOICES
-    from easyspeak.tts import text_to_mp3
+    from easyspeak.tts import get_pipeline, text_to_mp3
 
     # One voice per language code. The made-up word is missing from the
     # dictionary, so it exercises the bundled espeak-ng fallback too.
@@ -24,6 +24,9 @@ def self_test() -> None:
         for voice in voices.values():
             path = Path(tmp) / f"{voice}.mp3"
             text_to_mp3("Hello from easyspeak, said the blorptangle.", path, voice=voice)
+            # Kokoro carries on without espeak-ng if it fails to load.
+            if get_pipeline(voice[0]).g2p.fallback is None:
+                raise RuntimeError(f"{voice}: espeak-ng is not available")
             duration = sf.info(path).duration
             if duration < 1:
                 raise RuntimeError(f"{voice}: only {duration:.2f}s of audio")
